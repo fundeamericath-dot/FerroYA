@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FerroYA - Tienda de Plomería</title>
+  <style>
+    :root {
+      --azul: #0d4d9c;
+      --azul-oscuro: #08356d;
+      --verde: #0fa66a;
+      --verde-oscuro: #0a7d50;
+      --rojo: #e74c3c;
+      --gris-fondo: #f4f7fb;
+      --gris-texto: #333;
+      --gris-suave: #6b7280;
+      --blanco: #ffffff;
+      --sombra: 0 10px 30px rgba(0, 0, 0, 0.10);
+      --radio: 18px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--gris-fondo);
+      color: var(--gris-texto);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--azul), var(--verde));
+      color: white;
+      padding: 22px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+    }
+
+    .header-wrap {
+      max-width: 1250px;
+      margin: 0 auto;
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      font-size: 2rem;
+      margin-bottom: 4px;
+    }
+
+    .brand p {
+      opacity: 0.95;
+      font-size: 0.98rem;
+    }
+
+    .acciones-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mini-badge {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      transition: 0.25s ease;
+      font-weight: bold;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-carrito {
+      background: white;
+      color: var(--azul);
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+    }
+
+    .container {
+      max-width: 1250px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+    }
+
+    .hero {
+      background: var(--blanco);
+      border-radius: var(--radio);
+      box-shadow: var(--sombra);
+      padding: 28px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero h2 {
+      color: var(--azul);
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--gris-suave);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .hero-tags {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      background: #e9f6ff;
+      color: var(--azul);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    .hero-box {
+      background: linear-gradient(145deg, #eef6ff, #f7fffb);
+      border: 1px solid #dbeafe;
+      border-radius: var(--radio);
+      padding: 22px;
+    }
+
+    .hero-box h3 {
+      margin-bottom: 10px;
+      color: var(--verde-oscuro);
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .input,
+    .select {
+      width: 100%;
+      padding: 14px 14px;
+      border-radius: 12px;
+      border: 2px solid #d8e2f0;
+      font-size: 1rem;
+      outline: none;
+      background: white;
+    }
+
+    .input:focus,
+    .select:focus {
+      border-color: var(--azul);
+      box-shadow: 0 0 0 4px rgba(13, 77, 156, 0.08);
+    }
+
+    .btn-secundario {
+      padding: 14px 16px;
+      background: white;
+      color: var(--azul);
+      border-radius: 12px;
+      border: 2px solid #d8e2f0;
+    }
+
+    .btn-primario {
+      padding: 14px 16px;
+      background: linear-gradient(135deg, var(--azul), var(--verde));
+      color: white;
+      border-radius: 12px;
+    }
+
+    .resumen {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .resumen-card {
+      flex: 1;
+      min-width: 180px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: var(--sombra);
+      padding: 18px;
+    }
+
+    .resumen-card span {
+      display: block;
+      color: var(--gris-suave);
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+    }
+
+    .resumen-card strong {
+      font-size: 1.35rem;
+      color: var(--azul);
+    }
+
+    .productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+
+    .producto {
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--sombra);
+      transition: 0.3s ease;
+      border: 1px solid #edf2f7;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .producto:hover {
+      transform: translateY(-6px);
+    }
+
+    .producto-imagen {
+      height: 230px;
+      background: linear-gradient(135deg, #dbeafe, #dcfce7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .producto-imagen img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 12px rgba(0,0,0,0.12));
+    }
+
+    .producto-content {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .producto-nombre {
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: var(--azul);
+    }
+
+    .producto-precio {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: var(--verde);
+    }
+
+    .producto-descripcion {
+      color: var(--gris-suave);
+      line-height: 1.5;
+      font-size: 0.94rem;
+      flex: 1;
+    }
+
+    .producto-footer {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .cantidad-input {
+      width: 75px;
+      padding: 10px;
+      text-align: center;
+      border-radius: 10px;
+      border: 2px solid #d8e2f0;
+      font-size: 1rem;
+    }
+
+    .sin-resultados {
+      display: none;
+      background: white;
+      border-radius: 16px;
+      padding: 30px;
+      text-align: center;
+      color: var(--gris-suave);
+      box-shadow: var(--sombra);
+      margin-top: 8px;
+    }
+
+    footer {
+      background: var(--azul-oscuro);
+      color: white;
+      text-align: center;
+      padding: 26px 18px;
+      margin-top: 40px;
+    }
+
+    footer p {
+      margin: 5px 0;
+    }
+
+    /* Drawer carrito */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: none;
+      z-index: 999;
+    }
+
+    .overlay.active {
+      display: block;
+    }
+
+    .carrito-panel {
+      position: fixed;
+      top: 0;
+      right: -430px;
+      width: 100%;
+      max-width: 430px;
+      height: 100vh;
+      background: white;
+      z-index: 1000;
+      box-shadow: -10px 0 30px rgba(0,0,0,0.2);
+      transition: right 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .carrito-panel.active {
+      right: 0;
+    }
+
+    .carrito-header {
+      padding: 20px 18px;
+      background: linear-gradient(135deg, var(--azul), var(--verde));
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .carrito-header h3 {
+      font-size: 1.2rem;
+    }
+
+    .cerrar {
+      background: rgba(255,255,255,0.18);
+      color: white;
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .carrito-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px;
+      background: #f8fbff;
+    }
+
+    .carrito-vacio {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      color: var(--gris-suave);
+      box-shadow: var(--sombra);
+    }
+
+    .carrito-item {
+      background: white;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+      border-left: 5px solid var(--azul);
+    }
+
+    .carrito-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .carrito-item-nombre {
+      font-weight: bold;
+      color: var(--azul);
+      margin-bottom: 4px;
+    }
+
+    .carrito-item-detalle {
+      color: var(--gris-suave);
+      font-size: 0.92rem;
+      line-height: 1.4;
+    }
+
+    .carrito-item-subtotal {
+      font-weight: bold;
+      color: var(--verde-oscuro);
+      white-space: nowrap;
+    }
+
+    .carrito-controles {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .contador {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .contador button {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: #eaf2ff;
+      color: var(--azul);
+      font-size: 1rem;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .contador span {
+      min-width: 24px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .btn-eliminar {
+      background: #ffe5e2;
+      color: #c0392b;
+      border: none;
+      padding: 9px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .carrito-footer {
+      padding: 18px;
+      border-top: 1px solid #e5edf5;
+      background: white;
+    }
+
+    .totales {
+      background: #f3fbf7;
+      border: 1px solid #d5f3e3;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .totales p {
+      display: flex;
+      justify-content: space-between;
+      margin: 6px 0;
+      color: var(--gris-texto);
+    }
+
+    .totales strong {
+      color: var(--azul);
+      font-size: 1.2rem;
+    }
+
+    .carrito-acciones {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-limpiar {
+      background: #fff1f0;
+      color: var(--rojo);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .btn-whatsapp-compra {
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: white;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    /* Botón flotante */
+    .floating-whatsapp {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 99;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: white;
+      border: none;
+      border-radius: 999px;
+      padding: 15px 20px;
+      font-weight: bold;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%) translateY(30px);
+      background: #111827;
+      color: white;
+      padding: 14px 18px;
+      border-radius: 12px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.18);
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.3s ease;
+      z-index: 1200;
+      font-size: 0.95rem;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Modal confirmación */
+    .confirm-box {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1300;
+      padding: 18px;
+    }
+
+    .confirm-box.active {
+      display: flex;
+    }
+
+    .confirm-card {
+      background: white;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    .confirm-card h3 {
+      color: var(--azul);
+      margin-bottom: 10px;
+    }
+
+    .confirm-card p {
+      color: var(--gris-suave);
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .confirm-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .confirm-actions .btn {
+      flex: 1;
+      padding: 13px;
+      border-radius: 12px;
+    }
+
+    .btn-cancelar {
+      background: #eef2f7;
+      color: #374151;
+    }
+
+    .btn-confirmar {
+      background: var(--rojo);
+      color: white;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .brand h1 {
+        font-size: 1.6rem;
+      }
+
+      .hero h2 {
+        font-size: 1.4rem;
+      }
+
+      .carrito-acciones {
+        grid-template-columns: 1fr;
+      }
+
+      .floating-whatsapp {
+        right: 18px;
+        bottom: 18px;
+        padding: 14px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-wrap">
+      <div class="brand">
+        <h1>🔧 FerroYA</h1>
+        <p>Tu tienda confiable de productos de plomería</p>
+      </div>
+
+      <div class="acciones-header">
+        <div class="mini-badge">Productos de calidad</div>
+        <button class="btn btn-carrito" onclick="abrirCarrito()">
+          🛒 Carrito (<span id="cantidad-carrito">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h2>Encuentra lo que necesitas para tus proyectos</h2>
+        <p>
+          En FerroYA contamos con productos de plomería seleccionados para instalaciones residenciales y comerciales.
+          Compra de forma rápida, organiza tu pedido y envíalo directo por WhatsApp.
+        </p>
+
+        <div class="hero-tags">
+          <span class="tag">Entrega ágil</span>
+          <span class="tag">Compra fácil</span>
+          <span class="tag">Calidad garantizada</span>
+        </div>
+      </div>
+
+      <div class="hero-box">
+        <h3>Compra en pocos pasos</h3>
+        <p>Busca el producto, agrega la cantidad, revisa tu carrito y finaliza el pedido en WhatsApp.</p>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <input
+        type="text"
+        id="buscador"
+        class="input"
+        placeholder="🔎 Buscar por nombre o descripción..."
+        oninput="filtrarProductos()"
+      />
+
+      <select id="ordenar" class="select" onchange="renderProductos()">
+        <option value="default">Ordenar por</option>
+        <option value="precio-asc">Precio: menor a mayor</option>
+        <option value="precio-desc">Precio: mayor a menor</option>
+        <option value="nombre-asc">Nombre: A-Z</option>
+      </select>
+
+      <button class="btn btn-secundario" onclick="limpiarBusqueda()">Limpiar</button>
+    </section>
+
+    <section class="resumen">
+      <div class="resumen-card">
+        <span>Productos disponibles</span>
+        <strong id="total-productos">0</strong>
+      </div>
+      <div class="resumen-card">
+        <span>Unidades en carrito</span>
+        <strong id="resumen-unidades">0</strong>
+      </div>
+      <div class="resumen-card">
+        <span>Valor acumulado</span>
+        <strong id="resumen-total">$0</strong>
+      </div>
+    </section>
+
+    <section class="productos" id="productos-container"></section>
+
+    <div class="sin-resultados" id="sin-resultados">
+      <p>😕 No encontramos productos con ese criterio de búsqueda.</p>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 FerroYA - Tienda de Plomería</p>
+    <p>Contáctanos por WhatsApp para asesorarte mejor</p>
+  </footer>
+
+  <button class="floating-whatsapp" onclick="abrirWhatsAppGeneral()">
+    💬 Compra ya
+  </button>
+
+  <div class="overlay" id="overlay" onclick="cerrarCarrito()"></div>
+
+  <aside class="carrito-panel" id="carrito-panel">
+    <div class="carrito-header">
+      <h3>🛒 Tu carrito</h3>
+      <button class="cerrar" onclick="cerrarCarrito()">×</button>
+    </div>
+
+    <div class="carrito-body" id="carrito-body"></div>
+
+    <div class="carrito-footer">
+      <div class="totales">
+        <p><span>Unidades:</span> <span id="carrito-unidades">0</span></p>
+        <p><span>Total:</span> <strong id="carrito-total">$0</strong></p>
+      </div>
+
+      <div class="carrito-acciones">
+        <button class="btn btn-limpiar" onclick="preguntarLimpiarCarrito()">Vaciar carrito</button>
+        <button class="btn btn-whatsapp-compra" onclick="comprarPorWhatsApp()">Finalizar compra</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="confirm-box" id="confirm-box">
+    <div class="confirm-card">
+      <h3>Vaciar carrito</h3>
+      <p>¿Seguro que deseas eliminar todos los productos del carrito?</p>
+      <div class="confirm-actions">
+        <button class="btn btn-cancelar" onclick="cerrarConfirmacion()">Cancelar</button>
+        <button class="btn btn-confirmar" onclick="limpiarCarrito()">Sí, vaciar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const numeroWhatsApp = "573132945313";
+
+    const productos = [
+      {
+        id: 1,
+        nombre: "Árbol de Entrada",
+        precio: 22000,
+        imagen: "https://i.imgur.com/JwfOvcn.png",
+        descripcion: "Distribuidor de entrada para sistemas de plomería. Ideal para controlar el flujo de agua en instalaciones residenciales y comerciales."
+      },
+      {
+        id: 2,
+        nombre: "Árbol Doble Descarga",
+        precio: 50000,
+        imagen: "https://i.imgur.com/3tH0omf.png",
+        descripcion: "Sistema de doble descarga para distribuir dos líneas de flujo de forma eficiente y segura."
+      },
+      {
+        id: 3,
+        nombre: "Llave de Jardín Pesada",
+        precio: 25000,
+        imagen: "https://i.imgur.com/xvABdEp.png",
+        descripcion: "Llave robusta para exteriores, resistente a presión y clima. Perfecta para riego, limpieza y uso general."
+      },
+      {
+        id: 4,
+        nombre: "Llave de Lavamanos Pesada",
+        precio: 35000,
+        imagen: "https://i.imgur.com/qR7mBaj.png",
+        descripcion: "Llave de alta calidad para lavamanos, pensada para baños residenciales y comerciales."
+      },
+      {
+        id: 5,
+        nombre: "Canastilla de Lavaplatos",
+        precio: 20000,
+        imagen: "https://i.imgur.com/BU1brhS.png",
+        descripcion: "Accesorio esencial para retener residuos y evitar obstrucciones en sistemas de drenaje."
+      },
+      {
+        id: 6,
+        nombre: "Push",
+        precio: 20000,
+        imagen: "https://i.imgur.com/WkKWNd2.png",
+        descripcion: "Sistema de empuje para válvulas de descarga, fácil de usar y confiable para instalaciones sanitarias."
+      }
+    ];
+
+    let carrito = JSON.parse(localStorage.getItem("ferroya_carrito")) || [];
+
+    function formatearPrecio(valor) {
+      return "$" + valor.toLocaleString("es-CO") + " COP";
+    }
+
+    function mostrarToast(mensaje) {
+      const toast = document.getElementById("toast");
+      toast.textContent = mensaje;
+      toast.classList.add("show");
+
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2400);
+    }
+
+    function guardarCarrito() {
+      localStorage.setItem("ferroya_carrito", JSON.stringify(carrito));
+      actualizarIndicadores();
+      renderCarrito();
+    }
+
+    function actualizarIndicadores() {
+      const totalUnidades = carrito.reduce((acc, item) => acc + item.cantidad, 0);
+      const totalValor = carrito.reduce((acc, item) => acc + (item.precio * item.cantidad), 0);
+
+      document.getElementById("cantidad-carrito").textContent = totalUnidades;
+      document.getElementById("resumen-unidades").textContent = totalUnidades;
+      document.getElementById("resumen-total").textContent = formatearPrecio(totalValor).replace(" COP", "");
+      document.getElementById("carrito-unidades").textContent = totalUnidades;
+      document.getElementById("carrito-total").textContent = formatearPrecio(totalValor);
+      document.getElementById("total-productos").textContent = productos.length;
+    }
+
+    function obtenerProductosFiltrados() {
+      const texto = document.getElementById("buscador").value.trim().toLowerCase();
+      const orden = document.getElementById("ordenar").value;
+
+      let lista = productos.filter(prod => {
+        const contenido = `${prod.nombre} ${prod.descripcion}`.toLowerCase();
+        return contenido.includes(texto);
+      });
+
+      if (orden === "precio-asc") {
+        lista.sort((a, b) => a.precio - b.precio);
+      } else if (orden === "precio-desc") {
+        lista.sort((a, b) => b.precio - a.precio);
+      } else if (orden === "nombre-asc") {
+        lista.sort((a, b) => a.nombre.localeCompare(b.nombre));
+      }
+
+      return lista;
+    }
+
+    function renderProductos() {
+      const contenedor = document.getElementById("productos-container");
+      const sinResultados = document.getElementById("sin-resultados");
+      const lista = obtenerProductosFiltrados();
+
+      contenedor.innerHTML = "";
+
+      if (lista.length === 0) {
+        sinResultados.style.display = "block";
+        return;
+      }
+
+      sinResultados.style.display = "none";
+
+      lista.forEach(producto => {
+        const card = document.createElement("div");
+        card.className = "producto";
+        card.innerHTML = `
+          <div class="producto-imagen">
+            <img src="${producto.imagen}" alt="${producto.nombre}">
+          </div>
+          <div class="producto-content">
+            <div class="producto-nombre">${producto.nombre}</div>
+            <div class="producto-precio">${formatearPrecio(producto.precio)}</div>
+            <div class="producto-descripcion">${producto.descripcion}</div>
+            <div class="producto-footer">
+              <input type="number" min="1" value="1" class="cantidad-input" id="cantidad-${producto.id}">
+              <button class="btn btn-primario" onclick="agregarAlCarrito(${producto.id})">Agregar</button>
+            </div>
+          </div>
+        `;
+        contenedor.appendChild(card);
+      });
+    }
+
+    function filtrarProductos() {
+      renderProductos();
+    }
+
+    function limpiarBusqueda() {
+      document.getElementById("buscador").value = "";
+      document.getElementById("ordenar").value = "default";
+      renderProductos();
+      document.getElementById("buscador").focus();
+    }
+
+    function agregarAlCarrito(id) {
+      const producto = productos.find(p => p.id === id);
+      const input = document.getElementById(`cantidad-${id}`);
+      let cantidad = parseInt(input.value);
+
+      if (!cantidad || cantidad < 1) {
+        cantidad = 1;
+      }
+
+      const existente = carrito.find(item => item.id === id);
+
+      if (existente) {
+        existente.cantidad += cantidad;
+      } else {
+        carrito.push({
+          id: producto.id,
+          nombre: producto.nombre,
+          precio: producto.precio,
+          cantidad: cantidad
+        });
+      }
+
+      input.value = 1;
+      guardarCarrito();
+      mostrarToast(`✅ ${producto.nombre} agregado al carrito`);
+    }
+
+    function abrirCarrito() {
+      document.getElementById("overlay").classList.add("active");
+      document.getElementById("carrito-panel").classList.add("active");
+    }
+
+    function cerrarCarrito() {
+      document.getElementById("overlay").classList.remove("active");
+      document.getElementById("carrito-panel").classList.remove("active");
+    }
+
+    function renderCarrito() {
+      const body = document.getElementById("carrito-body");
+
+      if (carrito.length === 0) {
+        body.innerHTML = `
+          <div class="carrito-vacio">
+            <p>Tu carrito está vacío por ahora.</p>
+          </div>
+        `;
+        return;
+      }
+
+      body.innerHTML = carrito.map(item => {
+        const subtotal = item.precio * item.cantidad;
+        return `
+          <div class="carrito-item">
+            <div class="carrito-item-top">
+              <div>
+                <div class="carrito-item-nombre">${item.nombre}</div>
+                <div class="carrito-item-detalle">Precio unitario: ${formatearPrecio(item.precio)}</div>
+              </div>
+              <div class="carrito-item-subtotal">${formatearPrecio(subtotal)}</div>
+            </div>
+
+            <div class="carrito-controles">
+              <div class="contador">
+                <button onclick="cambiarCantidad(${item.id}, -1)">−</button>
+                <span>${item.cantidad}</span>
+                <button onclick="cambiarCantidad(${item.id}, 1)">+</button>
+              </div>
+              <button class="btn-eliminar" onclick="eliminarProducto(${item.id})">Eliminar</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function cambiarCantidad(id, cambio) {
+      const item = carrito.find(prod => prod.id === id);
+      if (!item) return;
+
+      item.cantidad += cambio;
+
+      if (item.cantidad <= 0) {
+        carrito = carrito.filter(prod => prod.id !== id);
+      }
+
+      guardarCarrito();
+    }
+
+    function eliminarProducto(id) {
+      carrito = carrito.filter(item => item.id !== id);
+      guardarCarrito();
+      mostrarToast("🗑️ Producto eliminado del carrito");
+    }
+
+    function preguntarLimpiarCarrito() {
+      if (carrito.length === 0) {
+        mostrarToast("Tu carrito ya está vacío");
+        return;
+      }
+      document.getElementById("confirm-box").classList.add("active");
+    }
+
+    function cerrarConfirmacion() {
+      document.getElementById("confirm-box").classList.remove("active");
+    }
+
+    function limpiarCarrito() {
+      carrito = [];
+      guardarCarrito();
+      cerrarConfirmacion();
+      mostrarToast("🧹 Carrito vaciado correctamente");
+    }
+
+    function comprarPorWhatsApp() {
+      if (carrito.length === 0) {
+        mostrarToast("Agrega productos antes de finalizar la compra");
+        return;
+      }
+
+      let mensaje = "Hola, deseo realizar el siguiente pedido:%0A%0A";
+      let total = 0;
+
+      carrito.forEach(item => {
+        const subtotal = item.precio * item.cantidad;
+        total += subtotal;
+        mensaje += `• ${item.nombre}%0A`;
+        mensaje += `  Cantidad: ${item.cantidad}%0A`;
+        mensaje += `  Valor unitario: ${formatearPrecio(item.precio).replace(" COP", "")}%0A`;
+        mensaje += `  Subtotal: ${formatearPrecio(subtotal).replace(" COP", "")}%0A%0A`;
+      });
+
+      mensaje += `Total del pedido: ${formatearPrecio(total)}%0A%0A`;
+      mensaje += `Quedo atento(a) a la confirmación del pedido.`;
+
+      const url = `https://wa.me/${numeroWhatsApp}?text=${mensaje}`;
+      window.open(url, "_blank");
+    }
+
+    function abrirWhatsAppGeneral() {
+      const mensaje = encodeURIComponent("Hola, me interesa conocer más sobre sus productos de plomería.");
+      const url = `https://wa.me/${numeroWhatsApp}?text=${mensaje}`;
+      window.open(url, "_blank");
+    }
+
+    renderProductos();
+    actualizarIndicadores();
+    renderCarrito();
+  </script>
+</body>
+</html>
